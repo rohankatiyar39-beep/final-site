@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Radhika 🎀</title>
+
+<style>
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(135deg,#fff0f5,#ffd6e8);
+overflow:hidden;
+color:#ff4d88;
+text-align:center;
+}
+
+/* pages */
+.page{
+display:none;
+height:100vh;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+animation:fade 1s;
+padding:20px;
+}
+.active{display:flex;}
+
+@keyframes fade{
+from{opacity:0; transform:translateY(30px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+/* card */
+.card{
+background:rgba(255,255,255,0.7);
+backdrop-filter:blur(12px);
+padding:25px;
+border-radius:25px;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+max-width:350px;
+}
+
+/* button */
+button{
+padding:12px 25px;
+border:none;
+border-radius:25px;
+background:#ff99bb;
+color:white;
+margin-top:15px;
+cursor:pointer;
+}
+
+/* floating */
+.heart{
+position:absolute;
+animation:float 6s linear infinite;
+}
+@keyframes float{
+0%{transform:translateY(100vh);}
+100%{transform:translateY(-10vh);}
+}
+
+/* effects */
+.correct{color:#ff4d88;font-weight:bold;}
+.shake{animation:shake 0.4s;}
+@keyframes shake{
+0%{transform:translateX(0);}
+25%{transform:translateX(-5px);}
+50%{transform:translateX(5px);}
+75%{transform:translateX(-5px);}
+100%{transform:translateX(0);}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_115b9b7c86.mp3">
+</audio>
+
+<script>
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML=["💖","🎀","✨"][Math.floor(Math.random()*3)];
+h.style.left=Math.random()*100+"vw";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+},400);
+</script>
+
+<!-- INTRO -->
+<div class="page active">
+<div class="card">
+<img src="https://i.imgur.com/3yX1FQk.png" width="120">
+<h2>🎀 Radhika 🎀</h2>
+<p>You got a letter 💌</p>
+<button onclick="start()">Open 💖</button>
+</div>
+</div>
+
+<!-- STORY -->
+<div class="page">
+<div class="card">
+<p id="story"></p>
+<button onclick="next()">Next 🎀</button>
+</div>
+</div>
+
+<!-- TIMELINE -->
+<div class="page">
+<div class="card">
+<h3>Our Story 💖</h3>
+<p>The day everything started feeling special 💌</p>
+<p>The moment I realized you matter to me 💖</p>
+<p>Every memory with you feels magical 🐱</p>
+<p>And today… your special day 🎂</p>
+<button onclick="next()">Next</button>
+</div>
+</div>
+
+<!-- LOVE CARDS -->
+<div class="page">
+<div class="card">
+<p id="love"></p>
+<button onclick="next()">Next</button>
+</div>
+</div>
+
+<!-- QUIZ -->
+<div class="page">
+<div class="card">
+<h3 id="q"></h3>
+<div id="opts"></div>
+<p id="res"></p>
+<button onclick="nextQ()">Next</button>
+</div>
+</div>
+
+<!-- PROPOSAL -->
+<div class="page">
+<div class="card">
+<h2>Radhika 💍</h2>
+<p>Will you always be mine?</p>
+<button onclick="yes()">YES 💖</button>
+</div>
+</div>
+
+<!-- FINAL -->
+<div class="page">
+<div class="card">
+<h1>I LOVE YOU 💖</h1>
+<p>Forever & Always 🎀</p>
+</div>
+</div>
+
+<script>
+let pages=document.querySelectorAll(".page");
+let cur=0;
+
+function show(n){
+pages.forEach(p=>p.classList.remove("active"));
+pages[n].classList.add("active");
+cur=n;
+}
+
+function start(){
+document.getElementById("music").play();
+show(1);
+typeStory();
+}
+
+/* story */
+let storyLines=[
+"You are the most beautiful part of my life 💖",
+"I’m really sorry for hurting you 🥺",
+"You deserve all the happiness 🎀",
+"I promise to be better 💕",
+"You make everything feel right 🐱",
+"You are my peace 💖",
+"You are my happiness 🎂",
+"Happy Birthday my love ❤️"
+];
+let si=0;
+
+function typeStory(){
+if(si<storyLines.length){
+document.getElementById("story").innerHTML+=storyLines[si]+"<br><br>";
+si++;
+setTimeout(typeStory,900);
+}
+}
+
+function next(){
+show(cur+1);
+if(cur==3)loadLove();
+if(cur==4)loadQ();
+}
+
+/* love */
+let loveLines=[
+"You are my safe place 💖",
+"You are my favorite person 🎀",
+"I choose you always 🐱",
+"You mean everything to me ❤️"
+];
+let li=0;
+function loadLove(){
+document.getElementById("love").innerText=loveLines[li++ % loveLines.length];
+}
+
+/* quiz */
+let qs=[
+{q:"Favorite thing we do?",a:["Fight","Sleep"],c:0},
+{q:"What makes me smile?",a:["Me","Food"],c:0},
+{q:"Fav thing about you?",a:["Your smile","Hair"],c:0},
+{q:"Fav nickname?",a:["Coco","Baby"],c:0},
+{q:"Fav memory?",a:["Sending kisses","Movie"],c:0},
+{q:"What I say?",a:["One and only piece","Hey"],c:0},
+{q:"Cutest habit?",a:["Sleep while talking","Laugh"],c:0},
+{q:"What I miss?",a:["Your presence","Games"],c:0},
+{q:"Color?",a:["Pink","Blue"],c:0},
+{q:"You are my?",a:["World","Friend"],c:0}
+];
+
+let qi=0;
+
+function loadQ(){
+let q=qs[qi];
+document.getElementById("q").innerText=q.q;
+let html="";
+q.a.forEach((o,i)=>{
+html+=`<button onclick="check(${i})">${o}</button>`;
+});
+document.getElementById("opts").innerHTML=html;
+document.getElementById("res").innerText="";
+}
+
+function check(i){
+if(i===qs[qi].c){
+res.innerText="Correct 💖";
+res.className="correct";
+}else{
+res.innerText="Wrong 😏";
+res.className="shake";
+}
+}
+
+function nextQ(){
+qi++;
+if(qi<qs.length){
+loadQ();
+}else{
+show(5);
+}
+}
+
+/* proposal */
+function yes(){
+for(let i=0;i<40;i++){
+let b=document.createElement("div");
+b.className="heart";
+b.innerHTML="💖";
+b.style.left="50%";
+b.style.top="50%";
+document.body.appendChild(b);
+setTimeout(()=>b.remove(),1000);
+}
+setTimeout(()=>show(6),800);
+}
+</script>
+
+</body>
+</html>
